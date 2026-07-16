@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>허브 가든 (Herb Garden) - 건조 허브 DIY 키트 & 약초 정보 공유 플랫폼</title>
+  <meta name="description" content="자연 친화적이고 전문적인 건조 허브 DIY 키트, 동·서양 약초 도서 쇼핑몰 및 안전한 허브 활용 가이드 제공">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Sign-In SDK -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="header">
+    <div class="container">
+      <a href="#home" class="logo" id="headerLogo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28">
+          <path d="M17 8C17 11.2338 15.0069 13.9998 12.1936 15.1979C12.7126 15.8236 13 16.5369 13 17.3077C13 19.3469 11.3462 21 9.30769 21C8.28315 21 7.36214 20.5815 6.70293 19.9079C6.01256 20.5847 5.05387 21 4 21C1.79086 21 0 19.2091 0 17C0 14.887 1.63758 13.1557 3.71241 13.0118C3.26442 12.1866 3 11.2407 3 10.2308C3 6.23739 6.23739 3 10.2308 3C13.5601 3 16.3768 5.25055 17 8.30769V8.32435C19.8227 8.44146 22 10.7483 22 13.6C22 16.5824 19.5824 19 16.6 19C16.2686 19 16 18.7314 16 18.4C16 18.0686 16.2686 17.8 16.6 17.8C18.9196 17.8 20.8 15.9196 20.8 13.6C20.8 11.3857 19.0911 9.57019 16.9022 9.40428C16.4252 9.3681 16.0371 9.04306 15.9463 8.57467C15.4285 5.90305 13.0829 4 10.2308 4C6.78952 4 4 6.78952 4 10.2308C4 11.229 4.23758 12.1963 4.67389 13.061C4.85698 13.4239 4.79331 13.8643 4.51268 14.1611C4.19532 14.4968 4 14.9515 4 15.4615C4 16.3113 4.68873 17 5.53846 17C6.01258 17 6.43574 16.7865 6.72141 16.4497C6.93666 16.1959 7.29528 16.0963 7.61667 16.1959C7.81845 16.2583 8.03155 16.2923 8.2514 16.2923C9.09918 16.2923 9.81308 15.7533 10.0801 14.9961C10.1989 14.6599 10.5186 14.4308 10.8791 14.4308H12.1936V8H17ZM9.30769 19.8C10.6841 19.8 11.8 18.6841 11.8 17.3077C11.8 15.9313 10.6841 14.8154 9.30769 14.8154C7.9313 14.8154 6.81538 15.9313 6.81538 17.3077C6.81538 18.6841 7.9313 19.8 9.30769 19.8Z"/>
+        </svg>
+        <span>Herb Garden</span>
+      </a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active" data-page="home">홈</a>
+        <a href="#shop" class="nav-item" data-page="shop">허브 & DIY 숍</a>
+        <a href="#information" class="nav-item" data-page="information">허브 가이드</a>
+        <a href="#mypage" class="nav-item" data-page="mypage">마이페이지</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-icon-btn" id="openCartBtn" title="장바구니">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        
+        <div id="authArea">
+          <!-- Dynamically populated by JS: either Login Button or User Profile -->
+          <button class="login-btn" id="headerLoginBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063c.632 1.896 2.405 3.304 4.492 3.304 1.104 0 2.04-.29 2.787-.783a3.791 3.791 0 0 0 1.298-2.435H8.37v-3.08h7.175z"/>
+            </svg>
+            <span>로그인</span>
+          </button>
+        </div>
+
+        <button class="hamburger" id="hamburgerBtn" title="메뉴 열기">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="page-section active">
+    <div class="container">
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-bg-overlay" id="heroBg" style="background-image: url('assets/banner_bg.png');"></div>
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">자연을 담은 일상의 작은 치유, 허브 가든</h1>
+          <p class="hero-subtitle" id="heroSubtitle">초록빛 싱그러운 허브와 함께하는 나만의 DIY 키트와 안전한 약초 안내서</p>
+          <a href="#shop" class="hero-btn" id="heroBtn">
+            <span>허브 숍 둘러보기</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Intro / Brand promise -->
+      <div class="intro-section">
+        <span class="section-label">Our Philosophy</span>
+        <h2 class="section-title" id="introTitle">Herb Garden의 약속</h2>
+        <p class="intro-desc" id="introDesc">우리는 자연에서 온 그대로의 건조 허브와 동·서양의 지혜를 담은 약초 관련 도서를 엄선하여 소개합니다. 일상에서 허브를 안전하게 활용하고 나만의 DIY 키트로 몸과 마음에 작은 쉼표를 찍어보세요.</p>
+      </div>
+
+      <!-- Best DIY Kits -->
+      <div class="home-row">
+        <div class="row-header">
+          <div class="row-title-container">
+            <span class="row-subtitle">Best Sellers</span>
+            <h3 class="row-title">인기 허브 DIY 키트</h3>
+          </div>
+          <a href="#shop" class="view-all-link" data-filter="diy-kit">
+            <span>모든 키트 보기</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+        <div class="diy-grid" id="bestDiyContainer">
+          <!-- Dynamically filled with DIY Products -->
+        </div>
+      </div>
+
+      <!-- Coupang Partners Banner Placement -->
+      <div class="home-row">
+        <div class="coupang-banner">
+          <div class="coupang-content">
+            <span class="coupang-tag">Partners Recommendation</span>
+            <h3 class="coupang-title">쿠팡 추천 엄선 허브 보러가기</h3>
+            <p class="coupang-desc">Herb Garden에서 인증하는 신선한 허브 용품 및 아로마 디퓨저를 쿠팡 최저가로 만나보세요.</p>
+          </div>
+          <a href="https://link.coupang.com/a/fqy5HIFNaC" target="_blank" rel="noopener noreferrer" class="coupang-btn">
+            <span>쿠팡 추천 상품 보러가기</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+        <span class="coupang-disclaimer">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+      </div>
+
+      <!-- Latest Herb Safety Guide Articles -->
+      <div class="home-row">
+        <div class="row-header">
+          <div class="row-title-container">
+            <span class="row-subtitle">Herbal Wisdom</span>
+            <h3 class="row-title">안전한 일상 속 허브 가이드</h3>
+          </div>
+          <a href="#information" class="view-all-link">
+            <span>모든 가이드 보기</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+        <div class="guides-grid" id="homeGuidesContainer">
+          <!-- Dynamically filled with Guides -->
+        </div>
+      </div>
+
+      <!-- Herbal Video Stream -->
+      <div class="home-row" id="homeVideoRow">
+        <div class="row-header">
+          <div class="row-title-container">
+            <span class="row-subtitle">Video Guide</span>
+            <h3 class="row-title" id="homeVideoTitle">영상으로 배우는 약초학</h3>
+          </div>
+        </div>
+        <div class="videos-grid" id="homeVideosContainer">
+          <!-- Dynamically filled with Videos -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP SECTION -->
+  <section id="shop" class="page-section">
+    <div class="container">
+      <div class="row-header">
+        <div class="row-title-container">
+          <span class="row-subtitle">Natural Store</span>
+          <h2 class="row-title">허브 & DIY 숍</h2>
+        </div>
+        <div class="membership-alert-badge" id="shopDiscountAlert">
+          <!-- Filled by JS with discount tier notice -->
+        </div>
+      </div>
+
+      <!-- Shop Category Tabs -->
+      <div class="shop-filters">
+        <button class="filter-btn active" data-category="all">전체 상품</button>
+        <button class="filter-btn" data-category="diy-kit">허브 DIY 키트</button>
+        <button class="filter-btn" data-category="dry-herb">건조 허브</button>
+        <button class="filter-btn" data-category="herbal-book">약초 도서</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="shop-grid" id="shopProductsContainer">
+        <!-- Filled with shop cards dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INFORMATION SECTION (Guides / Blog Board) -->
+  <section id="information" class="page-section">
+    <div class="container">
+      <div class="row-header">
+        <div class="row-title-container">
+          <span class="row-subtitle">Herbal Wiki</span>
+          <h2 class="row-title">허브 가이드 및 레시피</h2>
+        </div>
+      </div>
+
+      <!-- Info Board search & filters -->
+      <div class="info-search-bar">
+        <input type="text" class="search-input" id="guideSearchInput" placeholder="허브 이름, 증상, 레시피 키워드를 입력하세요...">
+        <button class="search-btn" id="guideSearchBtn">검색</button>
+      </div>
+
+      <!-- Guides List -->
+      <div class="guides-grid" id="infoGuidesContainer">
+        <!-- Dynamically filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- MY PAGE SECTION -->
+  <section id="mypage" class="page-section">
+    <div class="container">
+      <div class="row-header">
+        <div class="row-title-container">
+          <span class="row-subtitle">Member Center</span>
+          <h2 class="row-title">마이페이지</h2>
+        </div>
+      </div>
+
+      <!-- Guest / Logged in UI switcher -->
+      <div id="mypageAuthWrapper">
+        <!-- Will dynamically switch content depending on auth state -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#FFFFFF">
+              <path d="M17 8C17 11.2338 15.0069 13.9998 12.1936 15.1979C12.7126 15.8236 13 16.5369 13 17.3077C13 19.3469 11.3462 21 9.30769 21C8.28315 21 7.36214 20.5815 6.70293 19.9079C6.01256 20.5847 5.05387 21 4 21C1.79086 21 0 19.2091 0 17C0 14.887 1.63758 13.1557 3.71241 13.0118C3.26442 12.1866 3 11.2407 3 10.2308C3 6.23739 6.23739 3 10.2308 3C13.5601 3 16.3768 5.25055 17 8.30769V8.32435C19.8227 8.44146 22 10.7483 22 13.6C22 16.5824 19.5824 19 16.6 19C16.2686 19 16 18.7314 16 18.4C16 18.0686 16.2686 17.8 16.6 17.8C18.9196 17.8 20.8 15.9196 20.8 13.6C20.8 11.3857 19.0911 9.57019 16.9022 9.40428C16.4252 9.3681 16.0371 9.04306 15.9463 8.57467C15.4285 5.90305 13.0829 4 10.2308 4C6.78952 4 4 6.78952 4 10.2308C4 11.229 4.23758 12.1963 4.67389 13.061C4.85698 13.4239 4.79331 13.8643 4.51268 14.1611C4.19532 14.4968 4 14.9515 4 15.4615C4 16.3113 4.68873 17 5.53846 17C6.01258 17 6.43574 16.7865 6.72141 16.4497C6.93666 16.1959 7.29528 16.0963 7.61667 16.1959C7.81845 16.2583 8.03155 16.2923 8.2514 16.2923C9.09918 16.2923 9.81308 15.7533 10.0801 14.9961C10.1989 14.6599 10.5186 14.4308 10.8791 14.4308H12.1936V8H17ZM9.30769 19.8C10.6841 19.8 11.8 18.6841 11.8 17.3077C11.8 15.9313 10.6841 14.8154 9.30769 14.8154C7.9313 14.8154 6.81538 15.9313 6.81538 17.3077C6.81538 18.6841 7.9313 19.8 9.30769 19.8Z"/>
+            </svg>
+            <span>Herb Garden</span>
+          </div>
+          <p class="footer-desc">건조 허브 DIY 키트 제작 및 판매, 동서양 천연 전통 약초 가이드를 바탕으로 현대인의 지친 심신에 유기농 자연 치유 처방을 제공합니다.</p>
+        </div>
+        <div>
+          <h4 class="footer-title">메뉴</h4>
+          <div class="footer-links">
+            <a href="#home">홈</a>
+            <a href="#shop">허브 & DIY 숍</a>
+            <a href="#information">허브 가이드</a>
+            <a href="#mypage">마이페이지</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">고객지원</h4>
+          <div class="footer-links">
+            <p>이메일: support@herbgarden.com</p>
+            <p>전화: 02-123-4567</p>
+            <p>주소: 서울특별시 마포구 아현동 자연길 12</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Herb Garden. All rights reserved. 모든 서체 및 이미지는 상업적 무료 라이선스를 준수합니다.</p>
+        <span class="admin-link" id="footerAdminLink">Admin</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (Login Panel) -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-content" style="max-width: 420px;">
+      <button class="modal-close-btn" id="closeLoginModalBtn">&times;</button>
+      <div style="padding: 40px; text-align: center;">
+        <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--primary-color); margin-bottom: 12px;">로그인 및 회원가입</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 30px;">
+          구글 계정으로 가입하시면 전 상품 10% 자동 할인 혜택이 즉시 적용됩니다!
+        </p>
+
+        <!-- Standard Google Identity Sign-in Container (Real OAuth Integration Option) -->
+        <div id="g_id_onload"
+             data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleCredentialResponse"
+             data-auto_select="false"
+             data-itp_support="true">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="outline"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left"
+             style="display: flex; justify-content: center; margin-bottom: 20px;">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; color: var(--border-color);">
+          <hr style="flex-grow: 1; border: 0; border-top: 1px solid var(--border-color);">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">또는 테스트용</span>
+          <hr style="flex-grow: 1; border: 0; border-top: 1px solid var(--border-color);">
+        </div>
+
+        <!-- Simulated Demo Google Login Button -->
+        <button class="login-btn" id="demoGoogleLoginBtn" style="width: 100%; justify-content: center; background-color: #fff; border: 1px solid var(--border-color); color: var(--text-dark);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#4285F4" viewBox="0 0 16 16" style="margin-right: 8px;">
+            <path d="M15.545 6.558a9.42 9.42 0 0 1 .139 1.626c0 2.434-.87 4.492-2.384 5.885h.002C11.978 15.292 10.158 16 8 16A8 8 0 1 1 8 0a7.689 7.689 0 0 1 5.352 2.082l-2.284 2.284A4.347 4.347 0 0 0 8 3.166c-2.087 0-3.86 1.408-4.492 3.304a4.792 4.792 0 0 0 0 3.063c.632 1.896 2.405 3.304 4.492 3.304 1.104 0 2.04-.29 2.787-.783a3.791 3.791 0 0 0 1.298-2.435H8.37v-3.08h7.175z"/>
+          </svg>
+          Google 간편 데모 로그인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP DETAILS MODAL -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeDetailModalBtn">&times;</button>
+      <div class="detail-modal-body">
+        <img src="" alt="" class="detail-img" id="detailImg">
+        <span class="detail-category" id="detailCategory"></span>
+        <h3 class="detail-title" id="detailTitle"></h3>
+        <div class="detail-rating">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168-7.334-3.856-7.334 3.856 1.4-8.168-5.934-5.787 8.2-1.192z"/></svg>
+          <span id="detailRatingVal"></span>
+        </div>
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <!-- Buy Section -->
+        <div class="detail-buy-section">
+          <div class="detail-price-box">
+            <span id="detailOriginalPrice" class="original-price"></span>
+            <span id="detailCurrentPrice" class="current-price"></span>
+          </div>
+          <button class="detail-buy-btn" id="detailAddToCartBtn">장바구니 담기</button>
+        </div>
+
+        <!-- Coupang Partners Embedded link in Product detail -->
+        <div style="margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background-color: var(--sage-light); padding: 20px; border-radius: var(--border-radius-md);">
+          <div style="max-width: 60%;">
+            <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--primary-color); margin-bottom: 4px;">이 상품 쿠팡에서 최저가 비교하기</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">쿠팡에서 즉시 배송이 가능한 허브 상품 링크로 연결됩니다.</p>
+          </div>
+          <a href="https://link.coupang.com/a/fqy5HIFNaC" target="_blank" rel="noopener noreferrer" class="coupang-btn" style="padding: 10px 20px; font-size: 0.85rem;">
+            쿠팡에서 구매하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeCartModalBtn">&times;</button>
+      <div class="cart-modal-body">
+        <h3 class="cart-title">내 장바구니</h3>
+        <div class="cart-items-container" id="cartItemsList">
+          <!-- Filled by JS -->
+        </div>
+        
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>상품 정가 총액</span>
+            <span id="cartOriginalTotal">0원</span>
+          </div>
+          <div class="cart-summary-row" id="cartDiscountRow" style="color: var(--secondary-color); font-weight: 600;">
+            <span>등급 할인 금액</span>
+            <span id="cartDiscountVal">-0원</span>
+          </div>
+          <div class="cart-summary-row total">
+            <span>최종 결제 금액</span>
+            <span id="cartFinalTotal">0원</span>
+          </div>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">결제 주문하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOG ARTICLE DETAIL MODAL -->
+  <div class="modal-overlay" id="guideDetailModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="closeGuideDetailModalBtn">&times;</button>
+      <div class="guide-modal-body">
+        <div class="guide-meta" style="margin-bottom: 20px;">
+          <span class="guide-category" id="guideModalCategory"></span>
+          <span class="guide-date" id="guideModalDate"></span>
+          <span class="guide-readtime" id="guideModalReadTime" style="margin-left: auto;"></span>
+        </div>
+        <h3 class="detail-title" id="guideModalTitle" style="margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;"></h3>
+        <div class="guide-modal-content" id="guideModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PASSCODE MODAL -->
+  <div class="modal-overlay" id="adminPassModal">
+    <div class="modal-content" style="max-width: 360px;">
+      <button class="modal-close-btn" id="closeAdminPassModalBtn">&times;</button>
+      <div style="padding: 40px; text-align: center;">
+        <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px;">관리자 인증</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px;">관리자 패널 접속 암호를 입력하세요.<br>(기본 암호: <b>admin123</b>)</p>
+        <input type="password" class="search-input" id="adminPassInput" placeholder="비밀번호" style="width: 100%; margin-bottom: 16px; text-align: center;">
+        <button class="checkout-btn" id="adminPassSubmitBtn" style="padding: 10px;">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div class="modal-overlay" id="adminPanelModal">
+    <div class="modal-content admin-modal-content">
+      <button class="modal-close-btn" id="closeAdminPanelModalBtn">&times;</button>
+      <div style="padding: 40px;">
+        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; color: var(--primary-color); margin-bottom: 24px;">Admin Control Panel</h3>
+        
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" data-pane="usersPane">회원 관리</button>
+          <button class="admin-tab-btn" data-pane="cmsPane">홈페이지 수정 (CMS)</button>
+          <button class="admin-tab-btn" data-pane="mediaPane">미디어 관리 (이미지/영상)</button>
+        </div>
+
+        <!-- Tab 1: Users Management -->
+        <div class="admin-pane active" id="usersPane">
+          <div style="overflow-x: auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>이메일/아이디</th>
+                  <th>이름</th>
+                  <th>가입 방식</th>
+                  <th>회원 등급</th>
+                  <th>관리 조치</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <!-- Dynamically filled with users -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: CMS Content Settings -->
+        <div class="admin-pane" id="cmsPane">
+          <form id="cmsEditForm" onsubmit="return false;">
+            <div class="cms-form-group">
+              <label class="cms-label" for="cmsInputTitle">메인 배너 제목</label>
+              <input type="text" class="cms-input" id="cmsInputTitle">
+            </div>
+            <div class="cms-form-group">
+              <label class="cms-label" for="cmsInputSubtitle">메인 배너 부제목</label>
+              <input type="text" class="cms-input" id="cmsInputSubtitle">
+            </div>
+            <div class="cms-form-group">
+              <label class="cms-label" for="cmsInputIntroTitle">브랜드 소개 제목</label>
+              <input type="text" class="cms-input" id="cmsInputIntroTitle">
+            </div>
+            <div class="cms-form-group">
+              <label class="cms-label" for="cmsInputIntroDesc">브랜드 소개 설명글</label>
+              <textarea class="cms-textarea" id="cmsInputIntroDesc" rows="4"></textarea>
+            </div>
+            <button class="admin-save-btn" id="saveCmsBtn">변경 사항 실시간 적용</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Media Upload & Youtube Setup -->
+        <div class="admin-pane" id="mediaPane">
+          <h4 style="font-size: 1.1rem; color: var(--primary-color); margin-bottom: 12px;">등록된 미디어 및 제품 이미지 목록</h4>
+          <div class="media-list" id="adminMediaList">
+            <!-- Dynamically populated product list images -->
+          </div>
+          
+          <div class="media-add-form">
+            <h4 style="font-size: 1.1rem; color: var(--primary-color); margin-bottom: 16px;">미디어 추가</h4>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+              <div>
+                <span class="cms-label">새 제품 이미지 추가 (쇼핑몰 반영)</span>
+                <div class="cms-form-group">
+                  <input type="text" class="cms-input" id="newProdName" placeholder="상품명" style="margin-bottom: 8px;">
+                  <select class="cms-input" id="newProdCategory" style="margin-bottom: 8px;">
+                    <option value="diy-kit">허브 DIY 키트</option>
+                    <option value="dry-herb">건조 허브</option>
+                    <option value="herbal-book">약초 도서</option>
+                  </select>
+                  <input type="number" class="cms-input" id="newProdPrice" placeholder="정가 (원)" style="margin-bottom: 8px;">
+                  <input type="text" class="cms-input" id="newProdImageUrl" placeholder="이미지 파일명 또는 URL (예: assets/new_herb.png)" style="margin-bottom: 8px;">
+                  <textarea class="cms-textarea" id="newProdDesc" placeholder="상품 간단 설명" rows="2" style="margin-bottom: 8px;"></textarea>
+                  <button class="admin-save-btn" id="addNewProductBtn" style="width: 100%;">새 상품 등록</button>
+                </div>
+              </div>
+              
+              <div>
+                <span class="cms-label">새 허브 안내 유튜브 비디오 추가 (홈화면 반영)</span>
+                <div class="cms-form-group">
+                  <input type="text" class="cms-input" id="newVideoTitle" placeholder="영상 제목 (예: 초보자 허브 키우는 법)" style="margin-bottom: 8px;">
+                  <input type="text" class="cms-input" id="newVideoUrl" placeholder="유튜브 임베드 URL (예: https://www.youtube.com/embed/...)" style="margin-bottom: 8px;">
+                  <button class="admin-save-btn" id="addNewVideoBtn" style="width: 100%;">새 영상 추가</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
